@@ -16,7 +16,7 @@ import type { Metadata } from "next";
  * ignored by LinkedIn and WhatsApp. Swap this for the custom domain when
  * there is one; nothing else needs to change.
  */
-export const SITE_URL = "https://portifolio-theta-tan-81.vercel.app";
+export const SITE_URL = "https://matheussixel.vercel.app";
 
 export const SITE_TITLE = "Matheus Sixel — Desenvolvedor Full-Stack";
 
