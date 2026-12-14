@@ -7,6 +7,7 @@
  * index that makes the Stripe webhook idempotent.
  * ------------------------------------------------------------------ */
 
+// TODO: conferir snippet Go (/health, assinatura do handler e rotas) contra o repositório real do escuta…
 export const GO_HEALTH = `// GET /health — deliberately static.
 //
 // The first version called db.Ping() here. On the Render free tier the
@@ -28,14 +29,17 @@ func main() {
 	log.Fatal(http.ListenAndServe(":"+port, mux))
 }`;
 
+// TODO: conferir schema SQL contra o repositório real do escuta…
+// Colunas reais confirmadas: trial_ate, subscription_status (verificar tipos, defaults e demais colunas/tabelas).
 export const SQL_SCHEMA = `-- Core of the domain: four tables, no ORM.
 CREATE TABLE psicanalistas (
-    id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    email              TEXT        NOT NULL UNIQUE,
-    senha_hash         TEXT        NOT NULL,
-    trial_termina_em   TIMESTAMPTZ NOT NULL DEFAULT now() + INTERVAL '60 days',
-    stripe_customer_id TEXT,
-    criado_em          TIMESTAMPTZ NOT NULL DEFAULT now()
+    id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email               TEXT        NOT NULL UNIQUE,
+    senha_hash          TEXT        NOT NULL,
+    trial_ate           TIMESTAMPTZ,
+    subscription_status TEXT,
+    stripe_customer_id  TEXT,
+    criado_em           TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE TABLE pacientes (
@@ -62,6 +66,7 @@ CREATE TABLE sessoes (
     status      TEXT        NOT NULL DEFAULT 'agendada'
 );`;
 
+// TODO: conferir snippet SQL (nome da migration, coluna e nome do índice parcial) contra o repositório real do escuta…
 export const SQL_INDEX = `-- migrations/0007_stripe_customer_unique.sql
 --
 -- Additive by design: the column arrives NULLable so every row already in
@@ -73,7 +78,7 @@ ALTER TABLE psicanalistas
 -- so the same customer.subscription.created can land more than once; the
 -- unique constraint makes the second write fail instead of duplicating the
 -- customer. It has to skip NULLs, because every account still inside the
--- 60-day trial has no Stripe customer at all — a plain UNIQUE would let
+-- trial has no Stripe customer at all — a plain UNIQUE would let
 -- exactly one of them exist.
 CREATE UNIQUE INDEX IF NOT EXISTS psicanalistas_stripe_customer_id_key
     ON psicanalistas (stripe_customer_id)

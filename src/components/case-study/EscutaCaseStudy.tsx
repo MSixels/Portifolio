@@ -158,7 +158,7 @@ function Header() {
       <Reveal>
         <span className="inline-flex w-fit items-center gap-[7px] rounded-full border border-[rgba(90,140,255,0.4)] bg-[rgba(90,140,255,0.08)] px-[12px] py-[6px] font-mono text-[10.5px] uppercase tracking-[1.5px] text-accent">
           <span className="h-[6px] w-[6px] rounded-full bg-accent" />
-          {t("proj.status.dev")}
+          {t("proj.status.beta")}
         </span>
 
         <h1 className="mt-[22px] font-display text-[clamp(56px,9vw,120px)] font-normal leading-[1.0] text-white">
@@ -303,6 +303,7 @@ function DeepDive() {
 
       <figure className="m-0">
         <SubHead title={t("case.schema.title")} />
+        {/* TODO: conferir nome do arquivo de migration e colunas reais (trial_ate, subscription_status) contra o repositório do escuta… */}
         <CodeBlock
           code={SQL_SCHEMA}
           lang="sql"
@@ -316,6 +317,7 @@ function DeepDive() {
 
       <figure className="m-0">
         <SubHead title={t("case.code.sql.title")} />
+        {/* TODO: conferir nome do arquivo de migration e do índice parcial contra o repositório real do escuta… */}
         <CodeBlock
           code={SQL_INDEX}
           lang="sql"
@@ -329,6 +331,7 @@ function DeepDive() {
 
       <figure className="m-0">
         <SubHead title={t("case.code.go.title")} />
+        {/* TODO: conferir caminho, assinatura e registro do handler /health contra o repositório real do escuta… */}
         <CodeBlock
           code={GO_HEALTH}
           lang="go"

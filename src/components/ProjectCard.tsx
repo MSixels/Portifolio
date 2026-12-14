@@ -11,7 +11,13 @@ import { TiltCard } from "./TiltCard";
  * has to declare an array of these. Text values are i18n keys, resolved
  * with t() inside the component, so PT/EN/ES stay in sync.
  * ------------------------------------------------------------------ */
-export type ProjectStatus = "production" | "mvp" | "oss" | "dev" | "done";
+export type ProjectStatus =
+  | "production"
+  | "beta"
+  | "mvp"
+  | "oss"
+  | "dev"
+  | "done";
 
 export type Project = {
   /** Stable key + id used for the anchor target. */
@@ -50,6 +56,12 @@ const STATUS_STYLES: Record<
     labelKey: "proj.status.production",
     className: "bg-accent text-[#04060a] border-transparent",
     dot: "bg-[#04060a]",
+  },
+  beta: {
+    labelKey: "proj.status.beta",
+    className:
+      "bg-[rgba(90,140,255,0.08)] text-accent border-[rgba(90,140,255,0.4)]",
+    dot: "bg-accent",
   },
   mvp: {
     labelKey: "proj.status.mvp",
