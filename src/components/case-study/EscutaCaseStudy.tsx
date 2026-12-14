@@ -452,8 +452,11 @@ function GallerySection() {
   );
 }
 
-/* TODO: substituir case.realUsers.quote e case.realUsers.author pelo
-   depoimento real de uma usuária do escuta… assim que autorizado. */
+/* TODO: preencher com { quoteKey: "case.realUsers.quote", authorKey: "case.realUsers.author" }
+   assim que o Matheus tiver autorização e substituir o texto TODO nos arquivos i18n.
+   Mantido nulo para não exibir placeholder na página publicada. */
+const REAL_USER_TESTIMONIAL: { quoteKey: string; authorKey: string } | null = null;
+
 function RealUsersSection() {
   const { t } = useI18n();
   return (
@@ -466,25 +469,27 @@ function RealUsersSection() {
           {t("case.realUsers.intro")}
         </p>
 
-        <figure className="relative m-0 mt-[32px] overflow-hidden rounded-[20px] border border-[rgba(90,140,255,0.28)] bg-[linear-gradient(180deg,rgba(90,140,255,0.06),rgba(255,255,255,0.01))] p-[clamp(26px,3.4vw,44px)]">
-          <span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(90,140,255,0.14),transparent_55%)]"
-          />
-          <span
-            aria-hidden
-            className="relative block font-display text-[56px] leading-[0.45] text-accent"
-          >
-            &ldquo;
-          </span>
-          <blockquote className="relative m-0 mt-[16px] font-display text-[clamp(19px,2vw,26px)] italic leading-[1.45] text-ink">
-            {t("case.realUsers.quote")}
-          </blockquote>
-          <div className="relative my-[22px] h-px bg-[linear-gradient(90deg,rgba(90,140,255,0.4),rgba(255,255,255,0.06),transparent)]" />
-          <figcaption className="relative font-mono text-[11.5px] uppercase tracking-[1.6px] text-muted-2">
-            {t("case.realUsers.author")}
-          </figcaption>
-        </figure>
+        {REAL_USER_TESTIMONIAL ? (
+          <figure className="relative m-0 mt-[32px] overflow-hidden rounded-[20px] border border-[rgba(90,140,255,0.28)] bg-[linear-gradient(180deg,rgba(90,140,255,0.06),rgba(255,255,255,0.01))] p-[clamp(26px,3.4vw,44px)]">
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(90,140,255,0.14),transparent_55%)]"
+            />
+            <span
+              aria-hidden
+              className="relative block font-display text-[56px] leading-[0.45] text-accent"
+            >
+              &ldquo;
+            </span>
+            <blockquote className="relative m-0 mt-[16px] font-display text-[clamp(19px,2vw,26px)] italic leading-[1.45] text-ink">
+              {t(REAL_USER_TESTIMONIAL.quoteKey)}
+            </blockquote>
+            <div className="relative my-[22px] h-px bg-[linear-gradient(90deg,rgba(90,140,255,0.4),rgba(255,255,255,0.06),transparent)]" />
+            <figcaption className="relative font-mono text-[11.5px] uppercase tracking-[1.6px] text-muted-2">
+              {t(REAL_USER_TESTIMONIAL.authorKey)}
+            </figcaption>
+          </figure>
+        ) : null}
       </div>
     </Section>
   );

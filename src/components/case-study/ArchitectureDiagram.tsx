@@ -2,10 +2,10 @@
  * Request flow of the escuta… platform, drawn as inline SVG in the same
  * cyan-neon palette as the rest of the site.
  *
- *   Stripe (REST)        UptimeRobot (GET /health)
- *          \                  /
- *   Next.js ──REST──> API Go ──SQL──> PostgreSQL
- *   (Vercel)          (Render)        (Supabase)
+ *   Stripe (REST)   Mercado Pago (REST)   UptimeRobot (GET /health)
+ *          \               |                    /
+ * Cloudflare ─> Next.js ──REST──> API Go ──SQL──> PostgreSQL
+ * (DNS/Edge)    (Vercel)          (Render)        (Supabase)
  *
  * Prose lives in i18n and arrives through `labels`; everything hard-coded
  * here is a product name or a wire protocol, which is not translated.
@@ -98,10 +98,10 @@ export function ArchitectureDiagram({
 }) {
   return (
     <svg
-      viewBox="0 0 900 330"
+      viewBox="0 0 1040 310"
       role="img"
       aria-label={title}
-      className="h-auto w-full min-w-[680px]"
+      className="h-auto w-full min-w-[760px]"
     >
       <defs>
         <marker
@@ -126,15 +126,25 @@ export function ArchitectureDiagram({
       <g filter="url(#arch-glow)" opacity={0.9}>
         {/* Peripherals feed into the Go API */}
         <path
-          d="M340 112 L340 158 L406 158 L406 188"
+          d="M422 112 L422 154 L590 154 L590 188"
           fill="none"
           stroke={ACCENT}
           strokeWidth={1.2}
           strokeDasharray="5 5"
           markerEnd="url(#arch-arrow)"
         />
+        <line
+          x1={643}
+          y1={112}
+          x2={643}
+          y2={188}
+          stroke={ACCENT}
+          strokeWidth={1.2}
+          strokeDasharray="5 5"
+          markerEnd="url(#arch-arrow)"
+        />
         <path
-          d="M585 112 L585 158 L494 158 L494 188"
+          d="M864 112 L864 154 L696 154 L696 188"
           fill="none"
           stroke={ACCENT}
           strokeWidth={1.2}
@@ -143,18 +153,27 @@ export function ArchitectureDiagram({
         />
         {/* Main request path */}
         <line
-          x1={242}
+          x1={207}
           y1={231}
-          x2={332}
+          x2={267}
           y2={231}
           stroke={CYAN}
           strokeWidth={1.4}
           markerEnd="url(#arch-arrow)"
         />
         <line
-          x1={562}
+          x1={462}
           y1={231}
-          x2={652}
+          x2={538}
+          y2={231}
+          stroke={CYAN}
+          strokeWidth={1.4}
+          markerEnd="url(#arch-arrow)"
+        />
+        <line
+          x1={743}
+          y1={231}
+          x2={815}
           y2={231}
           stroke={CYAN}
           strokeWidth={1.4}
@@ -162,37 +181,50 @@ export function ArchitectureDiagram({
         />
       </g>
 
-      <EdgeLabel x={287} y={219} text="REST / JSON" />
-      <EdgeLabel x={607} y={219} text="SQL" />
+      <EdgeLabel x={237} y={219} text="HTTPS" />
+      <EdgeLabel x={500} y={219} text="REST / JSON" />
+      <EdgeLabel x={779} y={219} text="SQL" />
       <text
-        x={416}
-        y={150}
+        x={506}
+        y={145}
+        fill={MUTED}
+        fontSize={10}
+        letterSpacing={1.2}
+        textAnchor="middle"
+        fontFamily="var(--font-mono)"
+      >
+        webhook
+      </text>
+      <text
+        x={652}
+        y={136}
         fill={MUTED}
         fontSize={10}
         letterSpacing={1.2}
         fontFamily="var(--font-mono)"
       >
-        webhook
+        REST
       </text>
-      {/* Right-aligned so it stops short of the UptimeRobot drop at x=585. */}
       <text
-        x={575}
-        y={150}
+        x={780}
+        y={145}
         fill={MUTED}
         fontSize={10}
         letterSpacing={1.2}
-        textAnchor="end"
+        textAnchor="middle"
         fontFamily="var(--font-mono)"
       >
         GET /health
       </text>
 
-      <NodeBox x={250} y={30} w={180} title="Stripe" host="REST" role={labels.edge} dim />
-      <NodeBox x={490} y={30} w={190} title="UptimeRobot" host="cron 5 min" role={labels.edge} dim />
+      <NodeBox x={330} y={30} w={185} title="Stripe" host="REST" role={labels.edge} dim />
+      <NodeBox x={551} y={30} w={185} title="Mercado Pago" host="REST" role={labels.edge} dim />
+      <NodeBox x={772} y={30} w={185} title="UptimeRobot" host="cron 5 min" role={labels.edge} dim />
 
-      <NodeBox x={20} y={190} title="Next.js" host="Vercel" role={labels.front} />
-      <NodeBox x={340} y={190} title="API Go" host="Render" role={labels.api} />
-      <NodeBox x={660} y={190} title="PostgreSQL" host="Supabase" role={labels.db} />
+      <NodeBox x={20} y={190} w={185} title="Cloudflare" host="DNS / Edge" role={labels.edge} dim />
+      <NodeBox x={275} y={190} w={185} title="Next.js" host="Vercel" role={labels.front} />
+      <NodeBox x={546} y={190} w={195} title="API Go" host="Render" role={labels.api} />
+      <NodeBox x={823} y={190} w={197} title="PostgreSQL" host="Supabase" role={labels.db} />
     </svg>
   );
 }
