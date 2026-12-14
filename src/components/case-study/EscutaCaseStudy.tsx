@@ -324,11 +324,11 @@ function DeepDive() {
 
       <figure className="m-0">
         <SubHead title={t("case.schema.title")} />
-        {/* TODO: conferir nome do arquivo de migration e colunas reais (trial_ate, subscription_status) contra o repositório do escuta… */}
+        {/* Resumo simplificado conferido contra escuta… (9517cca: 0026_billing_stripe.sql e sessao_repository.go). */}
         <CodeBlock
           code={SQL_SCHEMA}
           lang="sql"
-          filename="migrations/0001_core.sql"
+          filename="supabase/migrations/ (resumo simplificado)"
           label={t("case.schema.title")}
         />
         <figcaption className="mt-[14px] max-w-[70ch] text-[14px] font-light leading-[1.65] text-muted">
@@ -338,11 +338,11 @@ function DeepDive() {
 
       <figure className="m-0">
         <SubHead title={t("case.code.sql.title")} />
-        {/* TODO: conferir nome do arquivo de migration e do índice parcial contra o repositório real do escuta… */}
+        {/* Conferido contra escuta… 9517cca: supabase/migrations/0026_billing_stripe.sql:25-28. */}
         <CodeBlock
           code={SQL_INDEX}
           lang="sql"
-          filename="migrations/0007_stripe_customer_unique.sql"
+          filename="supabase/migrations/0026_billing_stripe.sql"
           label={t("case.code.sql.title")}
         />
         <figcaption className="mt-[14px] max-w-[70ch] text-[14px] font-light leading-[1.65] text-muted">
@@ -352,11 +352,11 @@ function DeepDive() {
 
       <figure className="m-0">
         <SubHead title={t("case.code.go.title")} />
-        {/* TODO: conferir caminho, assinatura e registro do handler /health contra o repositório real do escuta… */}
+        {/* Conferido contra escuta… 9517cca: backend/internal/app/router.go:143-148,326-332. */}
         <CodeBlock
           code={GO_HEALTH}
           lang="go"
-          filename="cmd/api/main.go"
+          filename="backend/internal/app/router.go"
           label={t("case.code.go.title")}
         />
         <figcaption className="mt-[14px] max-w-[70ch] text-[14px] font-light leading-[1.65] text-muted">
