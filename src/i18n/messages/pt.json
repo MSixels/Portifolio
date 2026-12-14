@@ -16,12 +16,12 @@
   "hero.cta1": "Ver projetos",
   "hero.cta2": "Entrar em contato",
   "hero.scroll": "role para explorar",
-  "hero.available": "Aberto a vagas efetivas (remoto)",
+  "hero.available": "Aberto a vagas efetivas (remoto) · Projetos sob medida",
 
   "sec.about": "Sobre",
   "about.head": "Movido por sistemas bem projetados e pelos detalhes que sustentam um produto.",
   "about.p1": "Sou desenvolvedor fullstack focado em construir produtos web de ponta a ponta — modelando dados, projetando APIs em Go e Node, e entregando interfaces rápidas e acessíveis em React e Next.js. Persigo código previsível, observável e fácil de manter.",
-  "about.p2": "Trabalho com TypeScript de ponta a ponta, valorizo testes, performance e uma experiência de desenvolvimento que torna a próxima feature mais simples que a anterior.",
+  "about.p2": "Trabalho com tipagem forte de ponta a ponta: Go no back, TypeScript no front. Valorizo testes, performance e uma experiência de desenvolvimento que torna a próxima feature mais simples que a anterior.",
   "about.now": "Foco atual",
   "about.nowpre": "Construindo ",
   "about.nowname": "escuta...",
@@ -141,8 +141,8 @@
   "process.s1.d": "Entendo o problema, mapeio requisitos e defino escopo, métricas de sucesso e restrições.",
   "process.s2.t": "Modelagem de dados & arquitetura",
   "process.s2.d": "Modelo o domínio, desenho o schema e a arquitetura de serviços antes de escrever código.",
-  "process.s3.t": "Desenvolvimento (TypeScript de ponta a ponta)",
-  "process.s3.d": "Implemento back-end e front-end type-safe, com código modular e previsível.",
+  "process.s3.t": "Desenvolvimento (Go & TypeScript)",
+  "process.s3.d": "Implemento com tipagem forte de ponta a ponta: Go no back, TypeScript no front, com código modular e previsível.",
   "process.s4.t": "Testes & CI",
   "process.s4.d": "Cubro fluxos críticos com testes e automatizo build, lint e testes na pipeline.",
   "process.s5.t": "Deploy & observabilidade",
@@ -177,12 +177,15 @@
   "faq.a3": "Por milestones, em slices verticais, com validação antes de cada commit (build + lint + typecheck), Conventional Commits e documentação viva no repo.",
   "faq.q4": "Atua de ponta a ponta?",
   "faq.a4": "Sim — da modelagem de dados e API ao front e deploy. O escuta… é o exemplo: construído sozinho do schema ao Stripe.",
+  "faq.q5": "Você aceita projetos freelance?",
+  "faq.a5": "Sim — desenvolvo sistemas de gestão sob medida, landing pages e integrações sob demanda, com o mesmo rigor de engenharia de produto.",
+  "faq.a5.link": "Ver estudo de caso do escuta…",
 
   "sec.contact": "Contato",
   "contact.h1": "Vamos construir algo",
   "contact.h2": "preciso",
   "contact.h3": "juntos.",
-  "contact.sub": "Aberto a vagas efetivas remotas (júnior–pleno) e colaborações. Me chame em qualquer um dos canais abaixo.",
+  "contact.sub": "Aberto a vagas efetivas remotas e projetos sob medida. Me chame em qualquer um dos canais abaixo.",
 
   "footer.built": "Desenvolvido com Go, React & Three.js"
 }
