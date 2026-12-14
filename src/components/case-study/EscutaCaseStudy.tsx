@@ -23,6 +23,8 @@ const ARCH = [
   { badge: "SQL", titleKey: "case.arch.db.title", descKey: "case.arch.db.desc" },
   { badge: "JWT", titleKey: "case.arch.jwt.title", descKey: "case.arch.jwt.desc" },
   { badge: "OPS", titleKey: "case.arch.infra.title", descKey: "case.arch.infra.desc" },
+  { badge: "LGPD", titleKey: "case.arch.lgpd.title", descKey: "case.arch.lgpd.desc" },
+  { badge: "PAY", titleKey: "case.arch.payments.title", descKey: "case.arch.payments.desc" },
 ] as const;
 
 const CHALLENGES = [
@@ -30,6 +32,11 @@ const CHALLENGES = [
     titleKey: "case.chal.avail.title",
     problemKey: "case.chal.avail.problem",
     solutionKey: "case.chal.avail.solution",
+  },
+  {
+    titleKey: "case.chal.latency.title",
+    problemKey: "case.chal.latency.problem",
+    solutionKey: "case.chal.latency.solution",
   },
   {
     titleKey: "case.chal.billing.title",
@@ -67,6 +74,7 @@ export function EscutaCaseStudy() {
         <ArchitectureSection />
         <ChallengesSection />
         <GallerySection />
+        <RealUsersSection />
       </main>
       <Footer />
     </div>
@@ -426,6 +434,44 @@ function GallerySection() {
             </figcaption>
           </figure>
         ))}
+      </div>
+    </Section>
+  );
+}
+
+/* TODO: substituir case.realUsers.quote e case.realUsers.author pelo
+   depoimento real de uma usuária do escuta… assim que autorizado. */
+function RealUsersSection() {
+  const { t } = useI18n();
+  return (
+    <Section number="05" labelKey="case.sec.realUsers">
+      <div className="max-w-[780px]">
+        <h2 className="font-display text-[clamp(28px,3.6vw,44px)] font-normal leading-[1.12] text-white">
+          {t("case.realUsers.head")}
+        </h2>
+        <p className="mt-[16px] max-w-[62ch] text-[clamp(15px,1.4vw,18px)] font-light leading-[1.65] text-muted">
+          {t("case.realUsers.intro")}
+        </p>
+
+        <figure className="relative m-0 mt-[32px] overflow-hidden rounded-[20px] border border-[rgba(90,140,255,0.28)] bg-[linear-gradient(180deg,rgba(90,140,255,0.06),rgba(255,255,255,0.01))] p-[clamp(26px,3.4vw,44px)]">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(90,140,255,0.14),transparent_55%)]"
+          />
+          <span
+            aria-hidden
+            className="relative block font-display text-[56px] leading-[0.45] text-accent"
+          >
+            &ldquo;
+          </span>
+          <blockquote className="relative m-0 mt-[16px] font-display text-[clamp(19px,2vw,26px)] italic leading-[1.45] text-ink">
+            {t("case.realUsers.quote")}
+          </blockquote>
+          <div className="relative my-[22px] h-px bg-[linear-gradient(90deg,rgba(90,140,255,0.4),rgba(255,255,255,0.06),transparent)]" />
+          <figcaption className="relative font-mono text-[11.5px] uppercase tracking-[1.6px] text-muted-2">
+            {t("case.realUsers.author")}
+          </figcaption>
+        </figure>
       </div>
     </Section>
   );
