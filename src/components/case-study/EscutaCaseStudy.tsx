@@ -17,6 +17,9 @@ import { GO_HEALTH, SQL_INDEX, SQL_SCHEMA } from "./snippets";
  * ------------------------------------------------------------------ */
 const LIVE_URL = "https://escutaclinica.app";
 
+const WHATSAPP_MANAGEMENT_URL =
+  "https://wa.me/5532984792703?text=Oi%2C%20Matheus%2C%20vi%20o%20escuta%E2%80%A6%20no%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20sistema%20de%20gest%C3%A3o";
+
 /* Data-driven sections — text lives in i18n so PT/EN/ES stay in sync. */
 const ARCH = [
   { badge: "GO", titleKey: "case.arch.go.title", descKey: "case.arch.go.desc" },
@@ -64,6 +67,15 @@ const SHOTS = [
   { src: "/projects/escuta/login.png", titleKey: "case.shot.4.title", capKey: "case.shot.4.cap" },
 ] as const;
 
+const BUSINESS_PROOF = [
+  { n: "01", titleKey: "case.biz.records.title", descKey: "case.biz.records.desc" },
+  { n: "02", titleKey: "case.biz.schedule.title", descKey: "case.biz.schedule.desc" },
+  { n: "03", titleKey: "case.biz.finance.title", descKey: "case.biz.finance.desc" },
+  { n: "04", titleKey: "case.biz.billing.title", descKey: "case.biz.billing.desc" },
+  { n: "05", titleKey: "case.biz.access.title", descKey: "case.biz.access.desc" },
+  { n: "06", titleKey: "case.biz.metrics.title", descKey: "case.biz.metrics.desc" },
+] as const;
+
 export function EscutaCaseStudy() {
   return (
     <div className="relative z-[2]">
@@ -75,6 +87,7 @@ export function EscutaCaseStudy() {
         <ChallengesSection />
         <GallerySection />
         <RealUsersSection />
+        <BusinessProofSection />
       </main>
       <Footer />
     </div>
@@ -472,6 +485,51 @@ function RealUsersSection() {
             {t("case.realUsers.author")}
           </figcaption>
         </figure>
+      </div>
+    </Section>
+  );
+}
+
+function BusinessProofSection() {
+  const { t } = useI18n();
+  return (
+    <Section number="06" labelKey="case.sec.business">
+      <h2 className="max-w-[22ch] font-display text-[clamp(30px,4vw,52px)] font-normal leading-[1.1] text-white">
+        {t("case.biz.head")}
+      </h2>
+      <p className="mt-[16px] max-w-[66ch] text-[clamp(15px,1.4vw,18px)] font-light leading-[1.65] text-muted">
+        {t("case.biz.intro")}
+      </p>
+
+      <div className="mt-[34px] grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+        {BUSINESS_PROOF.map((item) => (
+          <article
+            key={item.n}
+            className="flex flex-col rounded-[18px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.035),rgba(255,255,255,0.01))] p-[clamp(22px,2.2vw,28px)] transition-[border-color,box-shadow,transform] duration-[240ms] hover:-translate-y-[3px] hover:border-[rgba(90,140,255,0.45)] hover:shadow-[0_18px_44px_-16px_rgba(90,140,255,0.4)]"
+          >
+            <span className="font-mono text-[11px] tracking-[2px] text-accent">
+              {item.n}
+            </span>
+            <h3 className="mt-[12px] font-display text-[clamp(20px,1.8vw,24px)] font-normal leading-[1.2] text-white">
+              {t(item.titleKey)}
+            </h3>
+            <p className="mt-[10px] text-[14px] font-light leading-[1.6] text-muted">
+              {t(item.descKey)}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-[38px]">
+        <a
+          href={WHATSAPP_MANAGEMENT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-[9px] rounded-[12px] bg-accent px-[24px] py-[14px] text-[14.5px] font-medium text-[#04060a] no-underline transition-[background,transform,box-shadow] duration-[220ms] hover:-translate-y-[2px] hover:bg-[#54e4ff] hover:shadow-[0_12px_40px_rgba(90,140,255,0.35)]"
+        >
+          <ExternalIcon />
+          {t("case.biz.cta")}
+        </a>
       </div>
     </Section>
   );
