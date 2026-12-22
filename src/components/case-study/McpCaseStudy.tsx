@@ -17,7 +17,14 @@ const ARCH = [
 ] as const;
 
 const CAN_SEE = ["mcp.sees.yes.1", "mcp.sees.yes.2", "mcp.sees.yes.3"] as const;
-const CANNOT_SEE = ["mcp.sees.no.1", "mcp.sees.no.2", "mcp.sees.no.3", "mcp.sees.no.4"] as const;
+const CANNOT_SEE = ["mcp.sees.no.1", "mcp.sees.no.2", "mcp.sees.no.3", "mcp.sees.no.4", "mcp.sees.no.5"] as const;
+
+/* Invented for the page, in the shape the server returns: initials and times. */
+const DEMO_DAY = [
+  { time: "09:00", who: "A. F.", key: "mcp.demo.session" },
+  { time: "11:00", who: "J. R.", key: "mcp.demo.session" },
+  { time: "14:00–15:00", who: null, key: "mcp.demo.block" },
+] as const;
 
 const LOCKS = ["mcp.lock.1", "mcp.lock.2", "mcp.lock.3"] as const;
 
@@ -43,9 +50,10 @@ export function McpCaseStudy() {
       <main className="mx-auto max-w-[1100px] px-[clamp(24px,5vw,72px)]">
         <Header />
 
-        <Section number="01" labelKey="case.sec.problem">
+        <Section number="01" labelKey="mcp.sec.what">
           <h2 className={`max-w-[22ch] ${HEAD}`}>{t("mcp.problem.head")}</h2>
-          <div className="mt-[26px] grid max-w-[900px] grid-cols-1 gap-[22px] md:grid-cols-2">
+          <Demo />
+          <div className="mt-[34px] grid max-w-[900px] grid-cols-1 gap-[22px] md:grid-cols-2">
             {["mcp.problem.p1", "mcp.problem.p2"].map((key) => (
               <p key={key} className="text-[clamp(15px,1.3vw,17px)] font-light leading-[1.7] text-muted">
                 {t(key)}
@@ -54,47 +62,15 @@ export function McpCaseStudy() {
           </div>
         </Section>
 
-        <Section number="02" labelKey="case.sec.arch">
-          <p className={LEAD}>{t("mcp.arch.intro")}</p>
-          <div className="mt-[34px] grid grid-cols-1 gap-[18px] md:grid-cols-2">
-            {ARCH.map((a) => (
-              <InfoCard key={a.key} itemKey={a.key} badge={a.badge} />
-            ))}
-          </div>
-          <figure className="m-0 mt-[clamp(38px,5vw,60px)]">
-            <SubHead title={t("mcp.diagram.title")} />
-            <div
-              className="overflow-x-auto rounded-[18px] border border-white/10 bg-[rgba(4,6,10,0.5)] p-[clamp(16px,2.4vw,28px)]"
-              tabIndex={0}
-              role="group"
-              aria-label={t("mcp.diagram.title")}
-            >
-              <McpDiagram
-                title={t("mcp.diagram.title")}
-                labels={{
-                  client: t("mcp.diagram.role.client"),
-                  server: t("mcp.diagram.role.server"),
-                  db: t("mcp.diagram.role.db"),
-                  model: t("mcp.diagram.role.model"),
-                  dbHost: t("mcp.diagram.host.db"),
-                }}
-              />
-            </div>
-            <figcaption className="mt-[14px] max-w-[70ch] text-[14px] font-light leading-[1.65] text-muted">
-              {t("mcp.diagram.caption")}
-            </figcaption>
-          </figure>
-        </Section>
-
-        <Section number="03" labelKey="mcp.sec.sees">
+        <Section number="02" labelKey="mcp.sec.sees">
           <p className={LEAD}>{t("mcp.sees.intro")}</p>
           <div className="mt-[34px] grid grid-cols-1 gap-[18px] md:grid-cols-2">
-            <SeesList titleKey="mcp.sees.yes" items={CAN_SEE} allowed />
             <SeesList titleKey="mcp.sees.no" items={CANNOT_SEE} />
+            <SeesList titleKey="mcp.sees.yes" items={CAN_SEE} allowed />
           </div>
         </Section>
 
-        <Section number="04" labelKey="mcp.sec.lock">
+        <Section number="03" labelKey="mcp.sec.lock">
           <h2 className={`max-w-[22ch] ${HEAD}`}>{t("mcp.lock.head")}</h2>
           <p className={`mt-[16px] ${LEAD}`}>{t("mcp.lock.intro")}</p>
           <div className="mt-[34px] grid grid-cols-1 gap-[18px] lg:grid-cols-3">
@@ -104,7 +80,7 @@ export function McpCaseStudy() {
           </div>
         </Section>
 
-        <Section number="05" labelKey="mcp.sec.tests">
+        <Section number="04" labelKey="mcp.sec.tests">
           <p className={LEAD}>{t("mcp.tests.intro")}</p>
           <dl className="mt-[34px] grid grid-cols-2 gap-[14px] lg:grid-cols-4">
             {NUMBERS.map((n) => (
@@ -134,12 +110,45 @@ export function McpCaseStudy() {
           </div>
         </Section>
 
-        <Section number="06" labelKey="mcp.sec.limits">
-          <div className="grid grid-cols-1 gap-[18px] md:grid-cols-2">
+        <Section number="05" labelKey="mcp.sec.limits">
+          <p className={LEAD}>{t("mcp.limits.intro")}</p>
+          <div className="mt-[34px] grid grid-cols-1 gap-[18px] md:grid-cols-2">
             {LIMITS.map((key) => (
               <InfoCard key={key} itemKey={key} />
             ))}
           </div>
+        </Section>
+
+        <Section number="06" labelKey="case.sec.arch">
+          <p className={LEAD}>{t("mcp.arch.intro")}</p>
+          <div className="mt-[34px] grid grid-cols-1 gap-[18px] md:grid-cols-2">
+            {ARCH.map((a) => (
+              <InfoCard key={a.key} itemKey={a.key} badge={a.badge} />
+            ))}
+          </div>
+          <figure className="m-0 mt-[clamp(38px,5vw,60px)]">
+            <SubHead title={t("mcp.diagram.title")} />
+            <div
+              className="overflow-x-auto rounded-[18px] border border-white/10 bg-[rgba(4,6,10,0.5)] p-[clamp(16px,2.4vw,28px)]"
+              tabIndex={0}
+              role="group"
+              aria-label={t("mcp.diagram.title")}
+            >
+              <McpDiagram
+                title={t("mcp.diagram.title")}
+                labels={{
+                  client: t("mcp.diagram.role.client"),
+                  server: t("mcp.diagram.role.server"),
+                  db: t("mcp.diagram.role.db"),
+                  model: t("mcp.diagram.role.model"),
+                  dbHost: t("mcp.diagram.host.db"),
+                }}
+              />
+            </div>
+            <figcaption className="mt-[14px] max-w-[70ch] text-[14px] font-light leading-[1.65] text-muted">
+              {t("mcp.diagram.caption")}
+            </figcaption>
+          </figure>
           <p className="mt-[30px] text-[14px] font-light leading-[1.65] text-muted">{t("mcp.code")}</p>
           <Link
             href="/projetos/escuta"
@@ -179,6 +188,42 @@ function Header() {
         </dl>
       </Reveal>
     </header>
+  );
+}
+
+/** Made-up exchange showing what the AI gets back; always labelled as fictional. */
+function Demo() {
+  const { t } = useI18n();
+  const label = "font-mono text-[11px] uppercase tracking-[2px] text-muted";
+  return (
+    <figure className="m-0 mt-[34px] max-w-[720px]">
+      <div className="rounded-[18px] border border-[rgba(90,140,255,0.28)] bg-[rgba(4,6,10,0.5)] p-[clamp(20px,2.4vw,32px)]">
+        <p className="mb-[20px] w-fit rounded-full border border-white/20 px-[12px] py-[6px] font-mono text-[11px] uppercase tracking-[1.5px] text-ink">
+          {t("mcp.demo.tag")}
+        </p>
+        <p className={label}>{t("mcp.demo.you")}</p>
+        <p className="mt-[6px] font-display text-[clamp(22px,2.4vw,30px)] leading-[1.2] text-white">
+          {t("mcp.demo.q")}
+        </p>
+        <p className={`mt-[22px] ${label}`}>{t("mcp.demo.ai")}</p>
+        <p className="mt-[6px] text-[15px] leading-[1.6] text-ink">{t("mcp.demo.a")}</p>
+        <ul className="m-0 mt-[12px] list-none p-0">
+          {DEMO_DAY.map((row) => (
+            <li
+              key={row.time}
+              className="flex flex-wrap gap-x-[16px] gap-y-[2px] border-t border-white/10 py-[10px] text-[14.5px] text-ink"
+            >
+              <span className="w-[100px] font-mono text-[13.5px] text-accent">{row.time}</span>
+              {row.who ? <span>{row.who}</span> : null}
+              <span className="text-muted">{t(row.key)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figcaption className="mt-[14px] text-[14px] font-light leading-[1.65] text-muted">
+        {t("mcp.demo.note")}
+      </figcaption>
+    </figure>
   );
 }
 
