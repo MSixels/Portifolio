@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { useI18n } from "@/i18n/I18nProvider";
 import { Reveal } from "@/components/Reveal";
@@ -43,6 +44,15 @@ const HEAD = "font-display text-[clamp(30px,4vw,52px)] font-normal leading-[1.1]
 
 export function McpCaseStudy() {
   const { t } = useI18n();
+
+  // One URL serves the three languages, so the static metadata is Portuguese;
+  // keep the tab title and the description in step with the switcher.
+  useEffect(() => {
+    document.title = t("mcp.seo.title");
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", t("mcp.seo.description"));
+  }, [t]);
 
   return (
     <div className="relative z-[2]">
@@ -186,6 +196,9 @@ function Header() {
           <MetaItem labelKey="case.meta.timeline" valueKey="mcp.meta.timeline" />
           <MetaItem labelKey="case.meta.stack" valueKey="mcp.meta.stack" />
         </dl>
+        <p className="mt-[28px] max-w-[72ch] text-[14.5px] font-light leading-[1.65] text-muted">
+          {t("mcp.authorship")}
+        </p>
       </Reveal>
     </header>
   );
