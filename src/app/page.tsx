@@ -22,7 +22,9 @@ export default function Home() {
       {/* z-2: page content */}
       <div className="relative z-[2]">
         <Nav />
-        <main>
+        {/* Clip the frosted layers that bleed past the screen edge: on phones
+            they widened the whole page to 492px and pushed the nav off-screen. */}
+        <main className="overflow-x-clip">
           <Hero />
           <About />
           <Projects />
