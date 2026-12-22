@@ -122,6 +122,7 @@ export function CaseNav() {
       <div className="flex items-center gap-[clamp(16px,2.4vw,38px)]">
         <Link
           href="/#projetos"
+          aria-label={t("case.back")}
           className="inline-flex items-center gap-[8px] text-[14px] tracking-[0.3px] text-muted no-underline transition-colors hover:text-ink"
         >
           <svg
