@@ -17,6 +17,7 @@ export type ProjectStatus =
   | "mvp"
   | "oss"
   | "dev"
+  | "prototype"
   | "done";
 
 export type Project = {
@@ -81,6 +82,12 @@ const STATUS_STYLES: Record<
     className:
       "bg-[rgba(90,140,255,0.08)] text-accent border-[rgba(90,140,255,0.4)]",
     dot: "bg-accent",
+  },
+  // Local prototype — nothing public to open, so it must not read as shipped.
+  prototype: {
+    labelKey: "proj.status.prototype",
+    className: "bg-white/[0.03] text-muted border-white/20",
+    dot: "bg-muted",
   },
   // Finished/live project — filled accent reads as "done, go look".
   done: {

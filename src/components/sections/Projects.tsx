@@ -44,6 +44,16 @@ const FEATURED: Project = {
 
 const PROJECTS: Project[] = [
   {
+    id: "proj-mcp",
+    titleKey: "mcp.title",
+    status: "prototype",
+    tags: ["Go", "MCP", "PostgreSQL", "RLS", "pgvector", "BGE-M3"],
+    descKey: "mcp.card",
+    demoUrl: "/projetos/mcp-busca-semantica",
+    demoLabelKey: "proj.cta.details",
+    // Private repository, local prototype: no code link and no live demo.
+  },
+  {
     id: "proj-cryptoplace",
     titleKey: "proj.soon",
     status: "done",
