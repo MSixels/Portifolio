@@ -95,7 +95,7 @@ export function EscutaCaseStudy() {
 }
 
 /* ---- Slim page header: brand → home, back-link, language switcher ---- */
-function CaseNav() {
+export function CaseNav() {
   const { t, lang, setLang } = useI18n();
 
   return (
@@ -218,7 +218,7 @@ function Header() {
   );
 }
 
-function MetaItem({ labelKey, valueKey }: { labelKey: string; valueKey: string }) {
+export function MetaItem({ labelKey, valueKey }: { labelKey: string; valueKey: string }) {
   const { t } = useI18n();
   return (
     <div className="border-l border-[rgba(90,140,255,0.3)] pl-[14px]">
@@ -231,7 +231,7 @@ function MetaItem({ labelKey, valueKey }: { labelKey: string; valueKey: string }
 }
 
 /* ---- Shared section shell: hairline header + revealed body ---- */
-function Section({
+export function Section({
   number,
   labelKey,
   children,
@@ -367,7 +367,7 @@ function DeepDive() {
   );
 }
 
-function SubHead({ title }: { title: string }) {
+export function SubHead({ title }: { title: string }) {
   return (
     <h3 className="mb-[16px] flex items-center gap-[12px] font-mono text-[11px] uppercase tracking-[2.5px] text-accent">
       <span aria-hidden className="h-px w-[26px] bg-[rgba(90,140,255,0.55)]" />

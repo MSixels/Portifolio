@@ -11,8 +11,8 @@
  * here is a product name or a wire protocol, which is not translated.
  * ------------------------------------------------------------------ */
 
-const ACCENT = "#5a8cff";
-const CYAN = "#2bd9ff";
+export const ACCENT = "#5a8cff";
+export const CYAN = "#2bd9ff";
 const INK = "#eef1f5";
 const MUTED = "#aeb6c2";
 
@@ -26,7 +26,7 @@ type NodeBoxProps = {
   dim?: boolean;
 };
 
-function NodeBox({ x, y, w = 220, title, host, role, dim }: NodeBoxProps) {
+export function NodeBox({ x, y, w = 220, title, host, role, dim }: NodeBoxProps) {
   const stroke = dim ? "rgba(90,140,255,0.35)" : "rgba(43,217,255,0.55)";
   return (
     <g>
@@ -72,7 +72,7 @@ function NodeBox({ x, y, w = 220, title, host, role, dim }: NodeBoxProps) {
   );
 }
 
-function EdgeLabel({ x, y, text }: { x: number; y: number; text: string }) {
+export function EdgeLabel({ x, y, text }: { x: number; y: number; text: string }) {
   return (
     <text
       x={x}
