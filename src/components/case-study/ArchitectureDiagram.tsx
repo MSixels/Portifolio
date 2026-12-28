@@ -2,7 +2,7 @@
  * Request flow of the escuta… platform, drawn as inline SVG in the same
  * cyan-neon palette as the rest of the site.
  *
- *   Stripe (REST)   Mercado Pago (REST)   UptimeRobot (GET /health)
+ *   Stripe (REST)   Mercado Pago (REST)   UptimeRobot (HEAD /health)
  *          \               |                    /
  * Cloudflare ─> Next.js ──REST──> API Go ──SQL──> PostgreSQL
  * (DNS/Edge)    (Vercel)          (Render)        (Supabase)
@@ -214,7 +214,7 @@ export function ArchitectureDiagram({
         textAnchor="middle"
         fontFamily="var(--font-mono)"
       >
-        GET /health
+        HEAD /health
       </text>
 
       <NodeBox x={330} y={30} w={185} title="Stripe" host="REST" role={labels.edge} dim />
