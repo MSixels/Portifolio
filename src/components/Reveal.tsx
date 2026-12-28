@@ -16,14 +16,12 @@ type RevealProps = {
 /**
  * Scroll-reveal wrapper: fade + translateY(44px→0) + scale(0.97→1),
  * ease-out, ~850ms, fired once when 12% enters the viewport.
- * Honors prefers-reduced-motion by rendering content statically.
+ * With prefers-reduced-motion the content just appears, with no tween. It must
+ * stay the same motion.div: the server HTML ships with opacity 0, and swapping
+ * the element on the client left that style behind and the page blank.
  */
 export function Reveal({ children, delay = 0, className }: RevealProps) {
   const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
 
   return (
     <motion.div
@@ -31,11 +29,11 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
       initial={{ opacity: 0, y: 44, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12, margin: "0px 0px -8% 0px" }}
-      transition={{
-        duration: 0.85,
-        delay: delay / 1000,
-        ease: EASE_OUT_CUBIC,
-      }}
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : { duration: 0.85, delay: delay / 1000, ease: EASE_OUT_CUBIC }
+      }
     >
       {children}
     </motion.div>
