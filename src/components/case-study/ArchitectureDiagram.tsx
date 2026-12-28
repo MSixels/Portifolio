@@ -4,8 +4,8 @@
  *
  *   Stripe (REST)   Mercado Pago (REST)   UptimeRobot (HEAD /health)
  *          \               |                    /
- * Cloudflare ─> Next.js ──REST──> API Go ──SQL──> PostgreSQL
- * (DNS/Edge)    (Vercel)          (Render)        (Supabase)
+ * Next.js ──HTTPS──> Cloudflare ──REST/JSON──> API Go ──SQL──> PostgreSQL
+ * (Vercel)           (Render edge)             (Render)        (Supabase)
  *
  * Prose lives in i18n and arrives through `labels`; everything hard-coded
  * here is a product name or a wire protocol, which is not translated.
@@ -182,7 +182,7 @@ export function ArchitectureDiagram({
       </g>
 
       <EdgeLabel x={237} y={219} text="HTTPS" />
-      <EdgeLabel x={500} y={219} text="REST / JSON" />
+      <EdgeLabel x={500} y={219} text="REST/JSON" />
       <EdgeLabel x={779} y={219} text="SQL" />
       <text
         x={506}
@@ -221,8 +221,8 @@ export function ArchitectureDiagram({
       <NodeBox x={551} y={30} w={185} title="Mercado Pago" host="REST" role={labels.edge} dim />
       <NodeBox x={772} y={30} w={185} title="UptimeRobot" host="cron 5 min" role={labels.edge} dim />
 
-      <NodeBox x={20} y={190} w={185} title="Cloudflare" host="DNS / Edge" role={labels.edge} dim />
-      <NodeBox x={275} y={190} w={185} title="Next.js" host="Vercel" role={labels.front} />
+      <NodeBox x={20} y={190} w={185} title="Next.js" host="Vercel" role={labels.front} />
+      <NodeBox x={275} y={190} w={185} title="Cloudflare" host="Render / Edge" role={labels.edge} dim />
       <NodeBox x={546} y={190} w={195} title="API Go" host="Render" role={labels.api} />
       <NodeBox x={823} y={190} w={197} title="PostgreSQL" host="Supabase" role={labels.db} />
     </svg>
