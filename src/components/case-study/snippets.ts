@@ -31,7 +31,7 @@ CREATE TABLE psicanalistas (
     email               TEXT        NOT NULL UNIQUE,
     senha_hash          TEXT        NOT NULL,
     subscription_status VARCHAR(32) NOT NULL DEFAULT 'trial',
-    trial_ate           TIMESTAMPTZ NOT NULL, -- DEFAULT de trial definido na migration 0026
+    trial_ate           TIMESTAMPTZ NOT NULL, -- 0026 criou a coluna; 0038 definiu o padrão de 7 dias para novas contas
     stripe_customer_id  TEXT,
     created_at          TIMESTAMPTZ NOT NULL DEFAULT now()
 );
