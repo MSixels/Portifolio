@@ -268,7 +268,7 @@ function Carousel({
             key={i}
             type="button"
             onClick={() => setIndex(i)}
-            aria-label={`Ir para a imagem ${i + 1}`}
+            aria-label={t("proj.carousel.goToImage").replace("{n}", String(i + 1))}
             aria-current={i === index}
             className={`h-[7px] rounded-full transition-all duration-[240ms] ${
               i === index

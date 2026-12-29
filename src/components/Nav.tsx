@@ -38,7 +38,7 @@ export function Nav() {
       <a
         href="#top"
         className="flex items-center gap-3 text-ink no-underline"
-        aria-label="Matheus Sixel — início"
+        aria-label={t("nav.home")}
       >
         {/* Monogram — always visible; scales cleanly on mobile */}
         <span className="grid size-[38px] place-items-center rounded-[11px] border border-[rgba(90,140,255,0.45)] bg-[linear-gradient(145deg,rgba(90,140,255,0.16),rgba(90,140,255,0.03))] font-mono text-[14px] font-semibold tracking-[0.5px] text-accent shadow-[0_0_18px_rgba(90,140,255,0.18)]">
@@ -91,7 +91,7 @@ export function Nav() {
         <div
           className="flex items-center gap-[2px] rounded-full border border-white/12 p-[3px] font-mono text-[11px]"
           role="group"
-          aria-label="Idioma"
+          aria-label={t("nav.language")}
         >
           {LANGS.map((code: Lang) => {
             const active = code === lang;

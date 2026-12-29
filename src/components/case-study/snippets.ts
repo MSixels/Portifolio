@@ -22,13 +22,12 @@ func pingHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }`;
 
-export const SQL_SCHEMA = `-- Exemplo simplificado do núcleo (não é a migration integral).
-CREATE TABLE psicanalistas (
+export const SQL_SCHEMA = `CREATE TABLE psicanalistas (
     id                  UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     email               TEXT        NOT NULL UNIQUE,
     password_hash       TEXT        NOT NULL DEFAULT '',
     subscription_status VARCHAR(32) NOT NULL DEFAULT 'trial',
-    trial_ate           TIMESTAMPTZ NOT NULL DEFAULT (now() + INTERVAL '7 days'), -- coluna: 0026; padrão: 0038
+    trial_ate           TIMESTAMPTZ NOT NULL DEFAULT (now() + INTERVAL '7 days'),
     stripe_customer_id  TEXT,
     created_at          TIMESTAMPTZ NOT NULL DEFAULT now()
 );

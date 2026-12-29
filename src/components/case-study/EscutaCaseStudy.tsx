@@ -17,9 +17,6 @@ import { GO_HEALTH, SQL_INDEX, SQL_SCHEMA } from "./snippets";
  * ------------------------------------------------------------------ */
 const LIVE_URL = "https://escutaclinica.app";
 
-const WHATSAPP_MANAGEMENT_URL =
-  "https://wa.me/5532984792703?text=Oi%2C%20Matheus%2C%20vi%20o%20escuta%E2%80%A6%20no%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20sistema%20de%20gest%C3%A3o";
-
 /* Data-driven sections — text lives in i18n so PT/EN/ES stay in sync. */
 const ARCH = [
   { badge: "GO", titleKey: "case.arch.go.title", descKey: "case.arch.go.desc" },
@@ -109,7 +106,7 @@ function CaseNav() {
       <Link
         href="/"
         className="flex items-center gap-3 text-ink no-underline"
-        aria-label="Matheus Sixel — início"
+        aria-label={t("nav.home")}
       >
         <span className="grid size-[38px] place-items-center rounded-[11px] border border-[rgba(90,140,255,0.45)] bg-[linear-gradient(145deg,rgba(90,140,255,0.16),rgba(90,140,255,0.03))] font-mono text-[14px] font-semibold tracking-[0.5px] text-accent shadow-[0_0_18px_rgba(90,140,255,0.18)]">
           MS
@@ -144,7 +141,7 @@ function CaseNav() {
         <div
           className="flex items-center gap-[2px] rounded-full border border-white/12 p-[3px] font-mono text-[11px]"
           role="group"
-          aria-label="Idioma"
+          aria-label={t("nav.language")}
         >
           {LANGS.map((code: Lang) => {
             const active = code === lang;
@@ -327,7 +324,7 @@ function DeepDive() {
         <CodeBlock
           code={SQL_SCHEMA}
           lang="sql"
-          filename="supabase/migrations/ (resumo simplificado)"
+          filename={t("case.schema.filename")}
           label={t("case.schema.title")}
         />
         <figcaption className="mt-[14px] max-w-[70ch] text-[14px] font-light leading-[1.65] text-muted">
@@ -449,11 +446,6 @@ function GallerySection() {
   );
 }
 
-/* TODO: preencher com { quoteKey: "case.realUsers.quote", authorKey: "case.realUsers.author" }
-   assim que o Matheus tiver autorização e substituir o texto TODO nos arquivos i18n.
-   Mantido nulo para não exibir placeholder na página publicada. */
-const REAL_USER_TESTIMONIAL: { quoteKey: string; authorKey: string } | null = null;
-
 function RealUsersSection() {
   const { t } = useI18n();
   return (
@@ -465,28 +457,6 @@ function RealUsersSection() {
         <p className="mt-[16px] max-w-[62ch] text-[clamp(15px,1.4vw,18px)] font-light leading-[1.65] text-muted">
           {t("case.realUsers.intro")}
         </p>
-
-        {REAL_USER_TESTIMONIAL ? (
-          <figure className="relative m-0 mt-[32px] overflow-hidden rounded-[20px] border border-[rgba(90,140,255,0.28)] bg-[linear-gradient(180deg,rgba(90,140,255,0.06),rgba(255,255,255,0.01))] p-[clamp(26px,3.4vw,44px)]">
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(90,140,255,0.14),transparent_55%)]"
-            />
-            <span
-              aria-hidden
-              className="relative block font-display text-[56px] leading-[0.45] text-accent"
-            >
-              &ldquo;
-            </span>
-            <blockquote className="relative m-0 mt-[16px] font-display text-[clamp(19px,2vw,26px)] italic leading-[1.45] text-ink">
-              {t(REAL_USER_TESTIMONIAL.quoteKey)}
-            </blockquote>
-            <div className="relative my-[22px] h-px bg-[linear-gradient(90deg,rgba(90,140,255,0.4),rgba(255,255,255,0.06),transparent)]" />
-            <figcaption className="relative font-mono text-[11.5px] uppercase tracking-[1.6px] text-muted-2">
-              {t(REAL_USER_TESTIMONIAL.authorKey)}
-            </figcaption>
-          </figure>
-        ) : null}
       </div>
     </Section>
   );
@@ -524,7 +494,7 @@ function BusinessProofSection() {
 
       <div className="mt-[38px]">
         <a
-          href={WHATSAPP_MANAGEMENT_URL}
+          href={`https://wa.me/5532984792703?text=${encodeURIComponent(t("case.biz.whatsappMessage"))}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-[9px] rounded-[12px] bg-accent px-[24px] py-[14px] text-[14.5px] font-medium text-[#04060a] no-underline transition-[background,transform,box-shadow] duration-[220ms] hover:-translate-y-[2px] hover:bg-[#54e4ff] hover:shadow-[0_12px_40px_rgba(90,140,255,0.35)]"
