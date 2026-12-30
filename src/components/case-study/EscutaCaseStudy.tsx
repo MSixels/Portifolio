@@ -23,6 +23,8 @@ const ARCH = [
   { badge: "SQL", titleKey: "case.arch.db.title", descKey: "case.arch.db.desc" },
   { badge: "JWT", titleKey: "case.arch.jwt.title", descKey: "case.arch.jwt.desc" },
   { badge: "OPS", titleKey: "case.arch.infra.title", descKey: "case.arch.infra.desc" },
+  { badge: "LGPD", titleKey: "case.arch.lgpd.title", descKey: "case.arch.lgpd.desc" },
+  { badge: "PAY", titleKey: "case.arch.payments.title", descKey: "case.arch.payments.desc" },
 ] as const;
 
 const CHALLENGES = [
@@ -30,6 +32,11 @@ const CHALLENGES = [
     titleKey: "case.chal.avail.title",
     problemKey: "case.chal.avail.problem",
     solutionKey: "case.chal.avail.solution",
+  },
+  {
+    titleKey: "case.chal.latency.title",
+    problemKey: "case.chal.latency.problem",
+    solutionKey: "case.chal.latency.solution",
   },
   {
     titleKey: "case.chal.billing.title",
@@ -57,6 +64,15 @@ const SHOTS = [
   { src: "/projects/escuta/login.png", titleKey: "case.shot.4.title", capKey: "case.shot.4.cap" },
 ] as const;
 
+const BUSINESS_PROOF = [
+  { n: "01", titleKey: "case.biz.records.title", descKey: "case.biz.records.desc" },
+  { n: "02", titleKey: "case.biz.schedule.title", descKey: "case.biz.schedule.desc" },
+  { n: "03", titleKey: "case.biz.finance.title", descKey: "case.biz.finance.desc" },
+  { n: "04", titleKey: "case.biz.billing.title", descKey: "case.biz.billing.desc" },
+  { n: "05", titleKey: "case.biz.access.title", descKey: "case.biz.access.desc" },
+  { n: "06", titleKey: "case.biz.metrics.title", descKey: "case.biz.metrics.desc" },
+] as const;
+
 export function EscutaCaseStudy() {
   return (
     <div className="relative z-[2]">
@@ -67,6 +83,8 @@ export function EscutaCaseStudy() {
         <ArchitectureSection />
         <ChallengesSection />
         <GallerySection />
+        <RealUsersSection />
+        <BusinessProofSection />
       </main>
       <Footer />
     </div>
@@ -88,7 +106,7 @@ function CaseNav() {
       <Link
         href="/"
         className="flex items-center gap-3 text-ink no-underline"
-        aria-label="Matheus Sixel — início"
+        aria-label={t("nav.home")}
       >
         <span className="grid size-[38px] place-items-center rounded-[11px] border border-[rgba(90,140,255,0.45)] bg-[linear-gradient(145deg,rgba(90,140,255,0.16),rgba(90,140,255,0.03))] font-mono text-[14px] font-semibold tracking-[0.5px] text-accent shadow-[0_0_18px_rgba(90,140,255,0.18)]">
           MS
@@ -123,7 +141,7 @@ function CaseNav() {
         <div
           className="flex items-center gap-[2px] rounded-full border border-white/12 p-[3px] font-mono text-[11px]"
           role="group"
-          aria-label="Idioma"
+          aria-label={t("nav.language")}
         >
           {LANGS.map((code: Lang) => {
             const active = code === lang;
@@ -158,7 +176,7 @@ function Header() {
       <Reveal>
         <span className="inline-flex w-fit items-center gap-[7px] rounded-full border border-[rgba(90,140,255,0.4)] bg-[rgba(90,140,255,0.08)] px-[12px] py-[6px] font-mono text-[10.5px] uppercase tracking-[1.5px] text-accent">
           <span className="h-[6px] w-[6px] rounded-full bg-accent" />
-          {t("proj.status.dev")}
+          {t("proj.status.beta")}
         </span>
 
         <h1 className="mt-[22px] font-display text-[clamp(56px,9vw,120px)] font-normal leading-[1.0] text-white">
@@ -306,7 +324,7 @@ function DeepDive() {
         <CodeBlock
           code={SQL_SCHEMA}
           lang="sql"
-          filename="migrations/0001_core.sql"
+          filename={t("case.schema.filename")}
           label={t("case.schema.title")}
         />
         <figcaption className="mt-[14px] max-w-[70ch] text-[14px] font-light leading-[1.65] text-muted">
@@ -319,7 +337,7 @@ function DeepDive() {
         <CodeBlock
           code={SQL_INDEX}
           lang="sql"
-          filename="migrations/0007_stripe_customer_unique.sql"
+          filename="supabase/migrations/0026_billing_stripe.sql"
           label={t("case.code.sql.title")}
         />
         <figcaption className="mt-[14px] max-w-[70ch] text-[14px] font-light leading-[1.65] text-muted">
@@ -332,7 +350,7 @@ function DeepDive() {
         <CodeBlock
           code={GO_HEALTH}
           lang="go"
-          filename="cmd/api/main.go"
+          filename="backend/internal/app/router.go"
           label={t("case.code.go.title")}
         />
         <figcaption className="mt-[14px] max-w-[70ch] text-[14px] font-light leading-[1.65] text-muted">
@@ -423,6 +441,67 @@ function GallerySection() {
             </figcaption>
           </figure>
         ))}
+      </div>
+    </Section>
+  );
+}
+
+function RealUsersSection() {
+  const { t } = useI18n();
+  return (
+    <Section number="05" labelKey="case.sec.realUsers">
+      <div className="max-w-[780px]">
+        <h2 className="font-display text-[clamp(28px,3.6vw,44px)] font-normal leading-[1.12] text-white">
+          {t("case.realUsers.head")}
+        </h2>
+        <p className="mt-[16px] max-w-[62ch] text-[clamp(15px,1.4vw,18px)] font-light leading-[1.65] text-muted">
+          {t("case.realUsers.intro")}
+        </p>
+      </div>
+    </Section>
+  );
+}
+
+function BusinessProofSection() {
+  const { t } = useI18n();
+  return (
+    <Section number="06" labelKey="case.sec.business">
+      <h2 className="max-w-[22ch] font-display text-[clamp(30px,4vw,52px)] font-normal leading-[1.1] text-white">
+        {t("case.biz.head")}
+      </h2>
+      <p className="mt-[16px] max-w-[66ch] text-[clamp(15px,1.4vw,18px)] font-light leading-[1.65] text-muted">
+        {t("case.biz.intro")}
+      </p>
+
+      <div className="mt-[34px] grid grid-cols-1 gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
+        {BUSINESS_PROOF.map((item) => (
+          <article
+            key={item.n}
+            className="flex flex-col rounded-[18px] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.035),rgba(255,255,255,0.01))] p-[clamp(22px,2.2vw,28px)] transition-[border-color,box-shadow,transform] duration-[240ms] hover:-translate-y-[3px] hover:border-[rgba(90,140,255,0.45)] hover:shadow-[0_18px_44px_-16px_rgba(90,140,255,0.4)]"
+          >
+            <span className="font-mono text-[11px] tracking-[2px] text-accent">
+              {item.n}
+            </span>
+            <h3 className="mt-[12px] font-display text-[clamp(20px,1.8vw,24px)] font-normal leading-[1.2] text-white">
+              {t(item.titleKey)}
+            </h3>
+            <p className="mt-[10px] text-[14px] font-light leading-[1.6] text-muted">
+              {t(item.descKey)}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-[38px]">
+        <a
+          href={`https://wa.me/5532984792703?text=${encodeURIComponent(t("case.biz.whatsappMessage"))}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-[9px] rounded-[12px] bg-accent px-[24px] py-[14px] text-[14.5px] font-medium text-[#04060a] no-underline transition-[background,transform,box-shadow] duration-[220ms] hover:-translate-y-[2px] hover:bg-[#54e4ff] hover:shadow-[0_12px_40px_rgba(90,140,255,0.35)]"
+        >
+          <ExternalIcon />
+          {t("case.biz.cta")}
+        </a>
       </div>
     </Section>
   );

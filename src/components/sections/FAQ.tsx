@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useI18n } from "@/i18n/I18nProvider";
 import { SectionHeader } from "../SectionHeader";
@@ -8,13 +9,26 @@ import { SectionFrost } from "../Overlay";
 
 const EASE_OUT_CUBIC = [0.215, 0.61, 0.355, 1] as const;
 
-/* Aimed at a hiring manager, not a freelance client: position, stack,
- * delivery method, end-to-end ownership. */
-const ITEMS = [
+type FaqItem = {
+  id: string;
+  qKey: string;
+  aKey: string;
+  link?: { href: string; labelKey: string };
+};
+
+/* Covers both hiring managers (role, stack, delivery, end-to-end ownership)
+ * and prospective freelance/custom-project clients. */
+const ITEMS: FaqItem[] = [
   { id: "faq-1", qKey: "faq.q1", aKey: "faq.a1" },
   { id: "faq-2", qKey: "faq.q2", aKey: "faq.a2" },
   { id: "faq-3", qKey: "faq.q3", aKey: "faq.a3" },
   { id: "faq-4", qKey: "faq.q4", aKey: "faq.a4" },
+  {
+    id: "faq-5",
+    qKey: "faq.q5",
+    aKey: "faq.a5",
+    link: { href: "/projetos/escuta", labelKey: "faq.a5.link" },
+  },
 ];
 
 /**
@@ -90,9 +104,33 @@ export function FAQ() {
                     transition={{ duration: 0.32, ease: EASE_OUT_CUBIC }}
                     className="overflow-hidden"
                   >
-                    <p className="max-w-[68ch] pb-[24px] pr-[46px] text-[clamp(14px,1.3vw,16px)] font-light leading-[1.7] text-muted">
-                      {t(item.aKey)}
-                    </p>
+                    <div className="max-w-[68ch] pb-[24px] pr-[46px]">
+                      <p className="text-[clamp(14px,1.3vw,16px)] font-light leading-[1.7] text-muted">
+                        {t(item.aKey)}
+                      </p>
+                      {item.link ? (
+                        <Link
+                          href={item.link.href}
+                          className="mt-[12px] inline-flex items-center gap-[7px] font-mono text-[12px] tracking-[0.5px] text-accent no-underline transition-colors duration-[220ms] hover:text-[#8fb0ff]"
+                        >
+                          {t(item.link.labelKey)}
+                          <svg
+                            aria-hidden
+                            width="12"
+                            height="12"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                          </svg>
+                        </Link>
+                      ) : null}
+                    </div>
                   </motion.div>
                 ) : null}
               </AnimatePresence>
